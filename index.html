@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFAA Practical Exam – CAN/ULC-S537 Verification Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#doc">Skip to report</a>
+<header class="topbar no-print">
+  <div class="brand">
+    <button type="button" id="navToggle" class="icon nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Show sections">&#9776;</button>
+    <div>
+      <div class="brand-t">CFAA Practical Exam</div>
+      <div class="brand-s">CAN/ULC-S537:2019 Fire Alarm System Verification Report</div>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="only-student">
+      <button type="button" class="btn ghost" data-act="newReport">New</button>
+      <button type="button" class="btn ghost" data-act="loadDraft">Open draft…</button>
+      <button type="button" class="btn" data-act="saveStudent">Save report</button>
+      <button type="button" class="btn ghost" data-act="print">Print</button>
+      <button type="button" class="btn ghost inst-btn" data-act="login">Instructor login</button>
+    </span>
+    <span class="only-instructor">
+      <button type="button" class="btn ghost" data-act="loadStudent">Load student file…</button>
+      <button type="button" class="btn" data-act="saveMarked">Save marked file</button>
+      <button type="button" class="btn ghost" data-act="exportPDF" data-kind="report" title="Export the marked verification report to PDF">PDF: Report</button>
+      <button type="button" class="btn ghost" data-act="exportPDF" data-kind="test" title="Export the testing methodology sheet to PDF">PDF: Testing</button>
+      <button type="button" class="btn ghost" data-act="exportPDF" data-kind="rubric" title="Export the final rubric to PDF">PDF: Rubric</button>
+      <button type="button" class="btn danger" data-act="lock">Lock instructor tools</button>
+    </span>
+  </div>
+  <div id="status" class="status" aria-live="polite"></div>
+</header>
+<div id="banner" class="banner hidden" role="status"></div>
+
+<div class="layout">
+  <nav id="nav" class="nav no-print" aria-label="Report sections"></nav>
+  <main id="main">
+    <div class="print-head" id="printHead">CFAA Practical Exam – CAN/ULC-S537:2019 Fire Alarm System Verification Report</div>
+    <div id="doc"></div>
+    <div id="instr"></div>
+  </main>
+</div>
+
+<input type="file" id="fileStudent" accept=".json,application/json" hidden>
+<input type="file" id="fileInstructor" accept=".json,application/json" hidden>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><div id="modalBody"></div></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
