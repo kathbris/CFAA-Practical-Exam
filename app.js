@@ -12,7 +12,7 @@
 
 const APP_ID = 'CFAA-S537-Practical';
 const APP_VERSION = '1.2';
-const INSTRUCTOR_PASSWORD_HASH = '62b09bedb34046092a2859ea65004d5050c3309355bb9a03dac37a20e478bce0';
+const INSTRUCTOR_PASSWORD_HASH = '2198a9ee4d8d3d759fee3e0178042e3085816af4b5fcc50c565f43bc0fbee4d3';
 const AUTOSAVE_KEY = 'cfaa_s537_practical_autosave_v1';
 
 /* --------------------------------------------------------------------------
