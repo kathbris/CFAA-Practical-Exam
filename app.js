@@ -26,8 +26,8 @@ const MK = ['', '\u2713', '\u2717', 'N/A']; // device-record result cells
 const I = (code, text, opts, extras, k) => ({ k: k || code, code, text, opts: opts === undefined ? YNA : opts, extras: extras || [] });
 const SUB = (text) => ({ subhead: text });
 const CU_HEADER = [
-  { key: 'cuLoc', label: 'Control unit or transponder location' },
-  { key: 'cuId', label: 'Control unit or transponder identification' }
+  { key: 'cuLoc', label: 'Control unit or transponder location',text: 'TT324' },
+  { key: 'cuId', label: 'Control unit or transponder identification',text: 'TT324' }
 ];
 
 const SCHEMA = [
