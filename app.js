@@ -571,7 +571,9 @@ const SCHEMA = [
       { abbr: 'M', desc: 'Manual Station', type: 'Notifier', model: 'N-MPS-SC' },
       { abbr: 'RHT', desc: 'Heat Detector, Restorable', type: 'Thermoflex', model: 'CR135' },
       { abbr: 'HT', desc: 'Heat Detector, Non-restorable' },
-      { abbr: 'S', desc: 'Smoke Detector<br> Testing Method:<br>Sensitivity Range:', type: 'System Sensor', model: 'C2W-BA' },
+      { abbr: 'S', desc: `Smoke Detector<br>
+         Testing Method: <input type="text" placeholder="Enter method"><br>
+         Sensitivity Range: <input type="text" placeholder="Enter range">`, type: 'System Sensor', model: 'C2W-BA' },
       { abbr: 'SB', desc: 'Sounder base' },
       { abbr: 'RI', desc: 'Remote Indicator Unit' },
       { abbr: 'DS', desc: 'Duct Smoke Detector', type: 'System Sensor', model: 'D4120A' },
