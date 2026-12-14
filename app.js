@@ -225,6 +225,7 @@ const SCHEMA = [
   /* ---------------- 31 ---------------- */
   {
     id: 's31', num: '31', title: 'Operation Test Circuit Fault Tolerance', type: 'checklist', repeatable: true, instLabel: 'Data communication link',
+    none: 'There are no Data Communication Links on this system.',
     intro: '<p class="small">NOTE 1: See 6.1.3, 5.5, 6.1, 6.2, 6.3, 6.5 and 6.6. Complete section for each data communication link in a control unit or transponder.</p>',
     header: CU_HEADER.concat([{ key: 'dcl', label: 'Data communication link identification' }]),
     items: [
@@ -388,8 +389,8 @@ const SCHEMA = [
     id: 's32_7', num: '32.7', title: 'Power Supply Inspection', type: 'checklist', repeatable: true, instLabel: 'Control unit / transponder / power supply',
     intro: '<p class="small">NOTE 1: Refer to 5.4, 10.1 and 10.2. NOTE 2: Complete section for each control unit, transponder or power supply.</p>',
     header: CU_HEADER.concat([
-      { key: 'discLoc', label: 'Circuit disconnect means or breaker location' },
-      { key: 'discId', label: 'Circuit disconnect means or breaker identification' }
+      { key: 'discLoc', label: 'Circuit disconnect means or breaker location',def:'PNL A' },
+      { key: 'discId', label: 'Circuit disconnect means or breaker identification', def: 'CCT 35' }
     ]),
     items: [
       I('', 'Conforms with the requirements of CAN/ULC-S524, Standard for Installation of Fire Alarm Systems; and CSA C22.1, Safety Standard for Electrical Installations, Canadian Electrical Code, Part I, Section 32.', YNA, [], 'conf'),
@@ -407,8 +408,8 @@ const SCHEMA = [
     id: 's32_8', num: '32.8', title: 'Emergency Power Supply Verification', type: 'checklist', repeatable: true, instLabel: 'Emergency power supply',
     intro: '<p class="small">NOTE 1: Refer to 5.4, 10.4, 10.5, Annex C. NOTE 2: Complete section for each emergency power supply.</p>',
     header: [
-      { key: 'epsLoc', label: 'Emergency power supply location' },
-      { key: 'epsId', label: 'Emergency power supply identification' },
+      { key: 'epsLoc', label: 'Emergency power supply location',def: 'TT324' },
+      { key: 'epsId', label: 'Emergency power supply identification', def: 'panel batteries' },
       { key: 'by', label: 'Emergency power supply provided by', type: 'choice', options: ['Batteries', 'Generator', 'UPS', 'Combination'], def: 'Batteries', wide: true },
       { key: 'nbc', label: 'NBC required full load alarm operation time', type: 'choice', options: ['2 h', '1 h', '30 min', '5 min'], def: '30 min', wide: true },
       { key: 'qty', label: 'Installed batteries – Qty.' },
@@ -570,7 +571,7 @@ const SCHEMA = [
       { abbr: 'M', desc: 'Manual Station', type: 'Notifier', model: 'N-MPS-SC' },
       { abbr: 'RHT', desc: 'Heat Detector, Restorable', type: 'Thermoflex', model: 'CR135' },
       { abbr: 'HT', desc: 'Heat Detector, Non-restorable' },
-      { abbr: 'S', desc: 'Smoke Detector', type: 'System Sensor', model: 'C2W-BA' },
+      { abbr: 'S', desc: 'Smoke Detector<br> Testing Method:<br>Sensitivity Range:', type: 'System Sensor', model: 'C2W-BA' },
       { abbr: 'SB', desc: 'Sounder base' },
       { abbr: 'RI', desc: 'Remote Indicator Unit' },
       { abbr: 'DS', desc: 'Duct Smoke Detector', type: 'System Sensor', model: 'D4120A' },
