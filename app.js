@@ -32,7 +32,8 @@ const CU_HEADER = [
 
 const SCHEMA = [
   /* ---------------- Exam cover & candidate information ---------------- */
-  {
+  descriptionCell.innerHTML = row.desc;
+   {
     id: 'cover', num: '', title: 'CFAA Practical Exam – Candidate Information', short: 'Candidate Info',
     type: 'checklist', noBlankCheck: true,
     intro: `
