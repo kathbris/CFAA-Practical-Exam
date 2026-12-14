@@ -627,7 +627,7 @@ const SCHEMA = [
       <li>When testing manual stations, response time of signal to be confirmed in accordance with the 5 s requirement of Table 6.1.</li>
       <li>Smoke detectors that employ sounder bases or activate local audible signaling device(s), used in lieu of smoke alarms, to be tested to confirm local sounder operation and annunciation at the control panel, including visible device operation, as applicable, and individually recorded.</li>
       </ol></details>`,
-    header: [{ key: 'bldg', label: 'Building name' }, { key: 'date', label: 'Date (M/D/Y)' }],
+    header: [{ key: 'bldg', label: 'Building name',def: 'SAIT Fire Alarm Lab' }, { key: 'date', label: 'Date (M/D/Y)' }],
     columns: [
       { key: 'loc', label: 'Device location', w: '7rem', pre: true },
       { key: 'lbl', label: 'Annunciated device label / LCD text', w: '6rem', pre: true },
@@ -675,7 +675,7 @@ const SCHEMA = [
   {
     id: 's33_4', num: '33.4', title: 'Circuit Fault Tolerance Test Sheet', type: 'table', repeatable: true, addRowLabel: 'Add test line',
     intro: '<p class="small">NOTE: Refer to 6.4.4, 6.4.5, 6.4.6, 23.4(c). For each type of fault, record response time or indicate N/A.</p>',
-    header: [{ key: 'bldg', label: 'Building name' }, { key: 'date', label: 'Date (M/D/Y)' }],
+    header: [{ key: 'bldg', label: 'Building name', def: 'SAIT Fire Alarm Lab' }, { key: 'date', label: 'Date (M/D/Y)' }],
     columns: [
       { key: 'loc', label: 'Circuit fault test location – device location where circuit fault was introduced and description of affected NBC fire alarm zone or area', type: 'textarea', w: '14rem' },
       { key: 'short', label: 'Short', w: '5rem' },
