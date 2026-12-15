@@ -600,7 +600,7 @@ const SCHEMA = [
   /* ---------------- 33.2 ---------------- */
   {
     id: 's33_2', num: '33.2', title: 'Individual Device Record', type: 'table', repeatable: true, addRowLabel: 'Add device line', instLabel: 'Device record page',
-    intro: `<p class="small">NOTE: Refer to 16.1.3, 16.1.4, 16.1.5, 21.1.1(b), 21.2.2(b), 21.2.4, 33.3 Subsequent Alarm (Alarm Resound) Control Panel Test Sheet and 33.4 Circuit Fault Tolerance Test Sheet. Device type can be expressed as abbreviation per Legend, 33.1. Result cells: \u2713 = confirmed / yes, \u2717 = not confirmed / no, N/A = not applicable.</p>
+    intro: `<p class="small">NOTE: Refer to 16.1.3, 16.1.4, 16.1.5, 21.1.1(b), 21.2.2(b), 21.2.4, 33.3 Subsequent Alarm (Alarm Resound) Control Panel Test Sheet and 33.4 Circuit Fault Tolerance Test Sheet. Device type can be expressed as abbreviation per Legend, 33.1. Result cells: \u2713 = confirmed / pass, \u2717 = not confirmed / failed, N/A = not applicable.</p>
       <details><summary>Notes that apply to 33.2, Individual Device Record (Notes 1–23)</summary><ol class="tight small">
       <li>Smoke detector sensitivity reading confirmed by the control panel or measurement obtained through testing to be recorded in the measurements column.</li>
       <li>Smoke detector cleaning or replacement date to also be recorded in the comments column.</li>
