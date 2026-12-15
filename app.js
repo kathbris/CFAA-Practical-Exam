@@ -40,8 +40,6 @@ const SCHEMA = [
       <details open><summary>General &amp; special instructions</summary>
       <ol class="tight">
         <li>All parts of the exam are to be handed in after writing and also after review.</li>
-        <li>No personal wireless communication in the room (e.g. cell phone, PDA).</li>
-        <li>No scrap paper provided by student.</li>
         <li>Examination room may be video taped during exam.</li>
       </ol>
       <ol type="A" class="tight">
