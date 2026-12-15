@@ -11,7 +11,9 @@
 (function () {
 
 const APP_ID = 'CFAA-S537-Practical';
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.4';
+const SYSTEMS_DIR = 'systems/';            // folder (next to index.html) holding system .json files
+const SYSTEMS_MANIFEST = 'systems.json';   // optional list of files inside SYSTEMS_DIR (needed on hosts without folder listing, e.g. Brightspace)
 const INSTRUCTOR_PASSWORD_HASH = '2198a9ee4d8d3d759fee3e0178042e3085816af4b5fcc50c565f43bc0fbee4d3';
 const AUTOSAVE_KEY = 'cfaa_s537_practical_autosave_v1';
 
@@ -26,8 +28,8 @@ const MK = ['', '\u2713', '\u2717', 'N/A']; // device-record result cells
 const I = (code, text, opts, extras, k) => ({ k: k || code, code, text, opts: opts === undefined ? YNA : opts, extras: extras || [] });
 const SUB = (text) => ({ subhead: text });
 const CU_HEADER = [
-  { key: 'cuLoc', label: 'Control unit or transponder location',def: 'TT324' },
-  { key: 'cuId', label: 'Control unit or transponder identification',def: 'TT324' }
+  { key: 'cuLoc', label: 'Control unit or transponder location' },
+  { key: 'cuId', label: 'Control unit or transponder identification' }
 ];
 
 const SCHEMA = [
@@ -77,8 +79,8 @@ const SCHEMA = [
     id: 'rcover', num: '', title: 'CAN/ULC-S537:2019-REV1 Fire Alarm System Verification Report', short: 'Report Cover',
     type: 'checklist', noBlankCheck: true,
     header: [
-      { key: 'company', label: 'Company name', def: 'SAIT' },
-      { key: 'caddr', label: 'Company address', def: '1301 16 Ave NW, Calgary, Alberta' }
+      { key: 'company', label: 'Company name' },
+      { key: 'caddr', label: 'Company address' }
     ],
     items: []
   },
@@ -89,14 +91,14 @@ const SCHEMA = [
     header: [
       { key: 'verDate', label: 'Verification date (DD/MMM/YYYY)', ph: 'DD/MMM/YYYY' },
       { key: 'revDate', label: 'Report revision date (DD/MMM/YYYY)', ph: 'DD/MMM/YYYY' },
-      { key: 'bldg', label: 'Building name', def: 'Thomas Riley Building, Fire Alarm Lab' },
-      { key: 'addr', label: 'Address, city, province, postal code', def: '1301 16 Ave NW, Calgary, Alberta' },
-      { key: 'owner', label: "Building owner or representative's name", def: 'Bob McKenzie' },
-      { key: 'bp', label: 'Building permit no. (if applicable)', def: '1151513' },
-      { key: 'ep', label: 'Electrical permit no. (if applicable)', def: '5456' },
-      { key: 'mfr', label: 'System manufacturer', def: 'Notifier' },
-      { key: 'model', label: 'Model number', def: 'SFP-10UDC' },
-      { key: 'stage', label: 'System provides', type: 'choice', options: ['Single stage operation', 'Two stage operation', 'Other'], def: 'Single stage operation', wide: true },
+      { key: 'bldg', label: 'Building name' },
+      { key: 'addr', label: 'Address, city, province, postal code' },
+      { key: 'owner', label: "Building owner or representative's name" },
+      { key: 'bp', label: 'Building permit no. (if applicable)' },
+      { key: 'ep', label: 'Electrical permit no. (if applicable)' },
+      { key: 'mfr', label: 'System manufacturer' },
+      { key: 'model', label: 'Model number' },
+      { key: 'stage', label: 'System provides', type: 'choice', options: ['Single stage operation', 'Two stage operation', 'Other'], wide: true },
       { key: 'stageOther', label: 'Other (describe special operation)' },
       { key: 'pages', label: 'This report comprises of ___ pages', type: 'number' }
     ],
@@ -106,12 +108,12 @@ const SCHEMA = [
       I('C', 'This is a partial verification for a fire alarm system that has been replaced in stages.', YN),
       I('D', 'This is a verification of a portion of an existing fire alarm system verified in accordance with Section 27, System Modifications.', YN),
       I('E', 'Installed in accordance with the design and CAN/ULC-S524, Standard for Installation of Fire Alarm Systems. (If "No", provide explanation below)', YN, [{ key: 'expl', label: 'Explanation', type: 'textarea' }]),
-      I('', 'Record Edition of CAN/ULC-S524 to which this system was verified:', null, [{ key: 'v', label: 'Edition', def: '2019' }], 'edS524'),
-      I('', 'Record Edition of Building Code in effect in the Jurisdiction applicable for the Design:', null, [{ key: 'v', label: 'Edition', def: 'NBC (AE) 2023' }], 'edNBC'),
-      I('', 'Record Edition of CEC (Canadian Electrical Code) in effect for the Design:', null, [{ key: 'v', label: 'Edition', def: 'CEC 2024' }], 'edCEC'),
+      I('', 'Record Edition of CAN/ULC-S524 to which this system was verified:', null, [{ key: 'v', label: 'Edition' }], 'edS524'),
+      I('', 'Record Edition of Building Code in effect in the Jurisdiction applicable for the Design:', null, [{ key: 'v', label: 'Edition' }], 'edNBC'),
+      I('', 'Record Edition of CEC (Canadian Electrical Code) in effect for the Design:', null, [{ key: 'v', label: 'Edition' }], 'edCEC'),
       I('F', 'The fire alarm system documentation is on site (per Section 29, Documentation).', YN),
       I('G', 'The fire alarm system sequence of operation specified in the design is confirmed and documentation is provided on site (per Section 29, Documentation).', YN),
-      I('H', 'The fire alarm system is connected to a fire signal receiving centre.', YN, [{ key: 'fsrc', label: 'If connected, indicate the fire signal receiving centre', def: 'SAIT Security' }]),
+      I('H', 'The fire alarm system is connected to a fire signal receiving centre.', YN, [{ key: 'fsrc', label: 'If connected, indicate the fire signal receiving centre' }]),
       I('I', 'The fire alarm system is fully functional (if "No" or N/A, provide comments below).', YNA),
       I('J', 'Comments:', null, [{ key: 'v', label: 'Comments', type: 'textarea' }]),
       I('K', "A copy of this report will be given to the following, who is the owner or owner's representative for this building:", YN, [{ key: 'who', label: 'Name' }]),
@@ -387,8 +389,8 @@ const SCHEMA = [
     id: 's32_7', num: '32.7', title: 'Power Supply Inspection', type: 'checklist', repeatable: true, instLabel: 'Control unit / transponder / power supply',
     intro: '<p class="small">NOTE 1: Refer to 5.4, 10.1 and 10.2. NOTE 2: Complete section for each control unit, transponder or power supply.</p>',
     header: CU_HEADER.concat([
-      { key: 'discLoc', label: 'Circuit disconnect means or breaker location',def:'PNL A' },
-      { key: 'discId', label: 'Circuit disconnect means or breaker identification', def: 'CCT 35' }
+      { key: 'discLoc', label: 'Circuit disconnect means or breaker location' },
+      { key: 'discId', label: 'Circuit disconnect means or breaker identification' }
     ]),
     items: [
       I('', 'Conforms with the requirements of CAN/ULC-S524, Standard for Installation of Fire Alarm Systems; and CSA C22.1, Safety Standard for Electrical Installations, Canadian Electrical Code, Part I, Section 32.', YNA, [], 'conf'),
@@ -406,10 +408,10 @@ const SCHEMA = [
     id: 's32_8', num: '32.8', title: 'Emergency Power Supply Verification', type: 'checklist', repeatable: true, instLabel: 'Emergency power supply',
     intro: '<p class="small">NOTE 1: Refer to 5.4, 10.4, 10.5, Annex C. NOTE 2: Complete section for each emergency power supply.</p>',
     header: [
-      { key: 'epsLoc', label: 'Emergency power supply location',def: 'TT324' },
-      { key: 'epsId', label: 'Emergency power supply identification', def: 'panel batteries' },
-      { key: 'by', label: 'Emergency power supply provided by', type: 'choice', options: ['Batteries', 'Generator', 'UPS', 'Combination'], def: 'Batteries', wide: true },
-      { key: 'nbc', label: 'NBC required full load alarm operation time', type: 'choice', options: ['2 h', '1 h', '30 min', '5 min'], def: '30 min', wide: true },
+      { key: 'epsLoc', label: 'Emergency power supply location' },
+      { key: 'epsId', label: 'Emergency power supply identification' },
+      { key: 'by', label: 'Emergency power supply provided by', type: 'choice', options: ['Batteries', 'Generator', 'UPS', 'Combination'], wide: true },
+      { key: 'nbc', label: 'NBC required full load alarm operation time', type: 'choice', options: ['2 h', '1 h', '30 min', '5 min'], wide: true },
       { key: 'qty', label: 'Installed batteries – Qty.' },
       { key: 'vdc', label: 'Installed batteries – V dc' },
       { key: 'ah', label: 'Installed batteries – A\u2022h' },
@@ -591,8 +593,8 @@ const SCHEMA = [
       { abbr: 'EOL', desc: 'End-of-Line Device', type: '1/4 Watt', model: '4.7 kohms' }
     ],
     footer: [
-      { key: 'sensMethod', label: 'Smoke detector – sensitivity test method or test equipment (Model/Method)', def: 'Not applicable' },
-      { key: 'sensRange', label: 'Smoke detector – manufacturer sensitivity range (CAN/ULC-S529 required range is 0.5 to 4.0 %/ft obscuration; see Table 16.1)', def: 'Not applicable' }
+      { key: 'sensMethod', label: 'Smoke detector – sensitivity test method or test equipment (Model/Method)' },
+      { key: 'sensRange', label: 'Smoke detector – manufacturer sensitivity range (CAN/ULC-S529 required range is 0.5 to 4.0 %/ft obscuration; see Table 16.1)' }
     ]
   },
 
@@ -625,7 +627,7 @@ const SCHEMA = [
       <li>When testing manual stations, response time of signal to be confirmed in accordance with the 5 s requirement of Table 6.1.</li>
       <li>Smoke detectors that employ sounder bases or activate local audible signaling device(s), used in lieu of smoke alarms, to be tested to confirm local sounder operation and annunciation at the control panel, including visible device operation, as applicable, and individually recorded.</li>
       </ol></details>`,
-    header: [{ key: 'bldg', label: 'Building name',def: 'SAIT Fire Alarm Lab' }, { key: 'date', label: 'Date (M/D/Y)' }],
+    header: [{ key: 'bldg', label: 'Building name' }, { key: 'date', label: 'Date (M/D/Y)' }],
     columns: [
       { key: 'loc', label: 'Device location', w: '7rem', pre: true },
       { key: 'lbl', label: 'Annunciated device label / LCD text', w: '6rem', pre: true },
@@ -673,7 +675,7 @@ const SCHEMA = [
   {
     id: 's33_4', num: '33.4', title: 'Circuit Fault Tolerance Test Sheet', type: 'table', repeatable: true, addRowLabel: 'Add test line',
     intro: '<p class="small">NOTE: Refer to 6.4.4, 6.4.5, 6.4.6, 23.4(c). For each type of fault, record response time or indicate N/A.</p>',
-    header: [{ key: 'bldg', label: 'Building name', def: 'SAIT Fire Alarm Lab' }, { key: 'date', label: 'Date (M/D/Y)' }],
+    header: [{ key: 'bldg', label: 'Building name' }, { key: 'date', label: 'Date (M/D/Y)' }],
     columns: [
       { key: 'loc', label: 'Circuit fault test location – device location where circuit fault was introduced and description of affected NBC fire alarm zone or area', type: 'textarea', w: '14rem' },
       { key: 'short', label: 'Short', w: '5rem' },
@@ -837,7 +839,7 @@ function newInstance(sec, additional) {
       inst.rows = [];
       for (let n = 0; n < sec.blankRowsForNew; n++) inst.rows.push({ uid: uid() });
     } else {
-      inst.rows = (sec.rows || []).map((r) => Object.assign({ uid: uid() }, r));
+      inst.rows = (sec.rows || []).map((r) => Object.assign({ uid: uid(), __sys: Object.assign({}, r) }, r));   // __sys = pre-printed values (not student entries)
     }
     while (inst.rows.length < (sec.minRows || 1)) inst.rows.push({ uid: uid() });
   }
@@ -1129,6 +1131,7 @@ function updateStatus() {
   const parts = [];
   parts.push('<b>Candidate:</b> ' + esc(studentName() || '\u2014'));
   parts.push(ui.instructor ? '<span class="pill inst">Instructor mode</span>' : '<span class="pill">Student mode</span>');
+  if (state.system && state.system.title) parts.push('<b>System:</b> ' + esc(state.system.title));
   if (isMarked()) parts.push('<span class="pill warn">Marked</span>');
   if (ui.lastSaved) parts.push('File saved ' + ui.lastSaved.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
   else if (ui.lastAuto && !ui.loadedByInstructor) parts.push('Autosaved ' + ui.lastAuto.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
@@ -1164,10 +1167,11 @@ function uniq(list) {
 }
 function instanceAnswered(sec, inst) {
   if (inst.v._none) return true;
-  const f = (sec.header || []).concat(sec.footer || []).some((x) => entered(inst.v['h.' + x.key], x.def));
+  const b = inst.sysv || {};
+  const f = (sec.header || []).concat(sec.footer || []).some((x) => entered(inst.v['h.' + x.key], b['h.' + x.key]));
   if (f) return true;
-  if (sec.type === 'table') return inst.rows.some((r) => sec.columns.some((c) => !c.pre && c.type !== 'auto' && entered(r[c.key])));
-  return (sec.items || []).some((it) => !it.subhead && ((it.opts && entered(inst.v[it.k])) || (it.extras || []).some((x) => entered(inst.v[it.k + '.' + x.key], x.def))));
+  if (sec.type === 'table') return inst.rows.some((r) => sec.columns.some((c) => !c.pre && c.type !== 'auto' && entered(r[c.key], (r.__sys || {})[c.key])));
+  return (sec.items || []).some((it) => !it.subhead && ((it.opts && entered(inst.v[it.k], b[it.k])) || (it.extras || []).some((x) => entered(inst.v[it.k + '.' + x.key], b[it.k + '.' + x.key]))));
 }
 function blankSections() {
   const out = [];
@@ -1292,6 +1296,10 @@ function panelHTML() {
     ${msetInput('plantedDef', 'Number of deficiencies planted on the test board', 'number', ' min="0" step="1"')}
     ${msetInput('notes', 'Examiner notes', 'textarea')}
   </div>
+  <details class="pw"><summary>System files (systems folder)</summary>
+    <p class="small">Students pick a system from the drop-down at the top of the report. Put system <code>.json</code> files in a folder named <code>systems</code> beside <code>index.html</code>. To create one, fill in the system information in a blank report and use <b>Save report</b>, then rename the file (the file name becomes the title in the list). Hosts that do not allow folder listing (such as Brightspace) also need a <code>systems.json</code> list in that folder:</p>
+    <div class="btnrow"><button type="button" class="btn small" data-act="sysManifest">Create systems.json from a folder\u2026</button></div>
+  </details>
   <details class="pw"><summary>Change instructor password</summary>
     <p class="small">Passwords are checked against a SHA-256 hash stored in <code>app.js</code>. Type a new password, then replace the value of <code>INSTRUCTOR_PASSWORD_HASH</code> in <code>app.js</code> with the generated hash and re-upload the file.</p>
     <div class="btnrow"><input type="password" id="newPw" placeholder="New password" aria-label="New password"><button type="button" class="btn small" data-act="genHash">Generate hash</button></div>
@@ -1400,6 +1408,7 @@ function renderInstructor() {
 function renderAll() {
   document.body.classList.toggle('mode-instructor', ui.instructor);
   document.body.classList.toggle('locked', !ui.instructor && isMarked());
+  const sb = $('#sysbar'); if (sb) sb.hidden = readOnly();
   $('#doc').innerHTML = SCHEMA.map(sectionHTML).join('');
   renderInstructor();
   renderNav();
@@ -1550,6 +1559,114 @@ function exportPDF(kind) {
 }
 
 /* ==========================================================================
+   SYSTEM FILES (pre-built system data imported into the active report)
+   ========================================================================== */
+const sysFiles = { list: [], local: {} };   // list: [{ id, title, url?|file? }]
+const sysTitle = (name) => decodeURIComponent(String(name).split('/').pop()).replace(/\.json$/i, '');
+function setSysMsg(msg) { const m = $('#sysMsg'); if (m) m.textContent = msg || ''; }
+function fillSysSelect() {
+  const sel = $('#sysSel'); if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">' + (sysFiles.list.length ? '\u2014 Select a system \u2014' : '\u2014 No system files found \u2014') + '</option>' +
+    sysFiles.list.map((f) => `<option value="${esc(f.id)}">${esc(f.title)}</option>`).join('');
+  if (sysFiles.list.some((f) => f.id === cur)) sel.value = cur;
+  $('#sysImport').disabled = !sel.value;
+}
+async function discoverSystems() {
+  const found = [];
+  const add = (href) => {
+    const name = decodeURIComponent(href.split('?')[0].split('#')[0].split('/').pop());
+    if (!/\.json$/i.test(name) || name.toLowerCase() === SYSTEMS_MANIFEST) return;
+    const url = SYSTEMS_DIR + encodeURIComponent(name);
+    if (!found.some((f) => f.url === url)) found.push({ id: 'u:' + url, title: sysTitle(name), url });
+  };
+  // 1) Optional manifest: ["File A.json", "File B.json"] or [{ "file": "...", "title": "..." }]
+  try {
+    const r = await fetch(SYSTEMS_DIR + SYSTEMS_MANIFEST, { cache: 'no-store' });
+    if (r.ok) {
+      const list = await r.json();
+      (Array.isArray(list) ? list : list.files || []).forEach((x) => {
+        const file = typeof x === 'string' ? x : x.file; if (!file) return;
+        const url = SYSTEMS_DIR + encodeURIComponent(file);
+        found.push({ id: 'u:' + url, title: (typeof x === 'object' && x.title) || sysTitle(file), url });
+      });
+    }
+  } catch (e) { /* no manifest */ }
+  // 2) Folder listing (works on servers with directory browsing enabled)
+  if (!found.length) {
+    try {
+      const r = await fetch(SYSTEMS_DIR, { cache: 'no-store' });
+      if (r.ok) {
+        const html = await r.text();
+        const re = /href\s*=\s*["']([^"']+\.json)["']/gi; let m;
+        while ((m = re.exec(html))) add(m[1]);
+      }
+    } catch (e) { /* listing not available (file:// or host blocks it) */ }
+  }
+  found.sort((a, b) => a.title.localeCompare(b.title));
+  const locals = sysFiles.list.filter((f) => f.file);
+  sysFiles.list = found.concat(locals.filter((l) => !found.some((f) => f.title === l.title)));
+  fillSysSelect();
+  setSysMsg(found.length ? found.length + ' system file(s) found in the \u201c' + SYSTEMS_DIR.replace('/', '') + '\u201d folder.'
+    : locals.length ? '' : 'Could not read the \u201c' + SYSTEMS_DIR.replace('/', '') + '\u201d folder automatically \u2013 use \u201cBrowse folder\u2026\u201d.');
+}
+function addLocalSystems(files) {
+  const json = Array.from(files).filter((f) => /\.json$/i.test(f.name) && f.name.toLowerCase() !== SYSTEMS_MANIFEST);
+  json.forEach((f) => {
+    const id = 'f:' + (f.webkitRelativePath || f.name);
+    sysFiles.local[id] = f;
+    if (!sysFiles.list.some((x) => x.id === id)) sysFiles.list.push({ id, title: sysTitle(f.name), file: true });
+  });
+  sysFiles.list.sort((a, b) => a.title.localeCompare(b.title));
+  fillSysSelect();
+  setSysMsg(json.length ? json.length + ' system file(s) loaded from the selected folder.' : 'No .json files in that folder.');
+}
+function readSystemText(entry) {
+  if (entry.url) return fetch(entry.url, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  const f = sysFiles.local[entry.id];
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error('File could not be read.')); fr.readAsText(f); });
+}
+function reportHasEntries() {
+  return SCHEMA.some((sec) => sec.id !== 'cover' && state.sections[sec.id].some((inst) => instanceAnswered(sec, inst)));
+}
+async function importSystem() {
+  if (readOnly()) { alert('System data can only be imported into a report that has not been marked.'); return; }
+  const entry = sysFiles.list.find((f) => f.id === $('#sysSel').value); if (!entry) return;
+  let sys;
+  try {
+    const obj = JSON.parse(await readSystemText(entry));
+    if (!obj || obj.app !== APP_ID || !obj.data) throw new Error('This is not a CFAA practical report / system file.');
+    sys = normalizeState(obj.data);
+    if (sys.marking.started || sys.marking.marks.length) throw new Error('This file contains instructor marking and cannot be used as a system file.');
+  } catch (err) { alert('Could not import \u201c' + entry.title + '\u201d.\n\n' + err.message); return; }
+  if (reportHasEntries() && !confirm('Import \u201c' + entry.title + '\u201d?\n\nThis replaces everything in the report sections (28 through 33.5) with the system data. The Candidate Information page is kept.')) return;
+  SCHEMA.forEach((sec) => {
+    if (sec.id === 'cover') return;
+    state.sections[sec.id] = sys.sections[sec.id].map((inst) => {
+      const n = { uid: uid(), v: Object.assign({}, inst.v) };
+      delete n.v._none;
+      n.sysv = Object.assign({}, n.v);              // baseline: imported values are not counted as student entries
+      if (inst.v._none) n.v._none = inst.v._none;
+      if (sec.type === 'table') n.rows = inst.rows.map((r) => {
+        const row = Object.assign({}, r, { uid: uid() }); delete row.__sys;
+        const base = Object.assign({}, row); delete base.uid; row.__sys = base;
+        return row;
+      });
+      return n;
+    });
+  });
+  state.system = { title: entry.title, importedAt: new Date().toISOString() };
+  markDirty(); autosave(); renderAll(); window.scrollTo(0, 0);
+  toast('System \u201c' + entry.title + '\u201d imported.');
+}
+function buildManifest(files) {
+  const names = Array.from(files).map((f) => f.name).filter((n) => /\.json$/i.test(n) && n.toLowerCase() !== SYSTEMS_MANIFEST).sort();
+  if (!names.length) { alert('No .json files found in that folder.'); return; }
+  download(SYSTEMS_MANIFEST, JSON.stringify(names, null, 1));
+  toast('systems.json created with ' + names.length + ' file(s). Place it in the systems folder.');
+}
+
+/* ==========================================================================
    ACTIONS
    ========================================================================== */
 const ACTIONS = {
@@ -1582,7 +1699,7 @@ const ACTIONS = {
   delRow(b) {
     if (readOnly()) return;
     const { s, i, r } = b.dataset; const inst = getInst(s, i); const row = inst.rows.find((x) => x.uid === r);
-    const filled = row && Object.keys(row).some((k) => k !== 'uid' && hasVal(row[k]));
+    const filled = row && Object.keys(row).some((k) => k !== 'uid' && k !== '__sys' && hasVal(row[k]));
     if (filled && !confirm('Remove this line and its contents?')) return;
     inst.rows = inst.rows.filter((x) => x.uid !== r); markDirty(); rerenderSection(s);
   },
@@ -1647,6 +1764,10 @@ const ACTIONS = {
   },
   print() { window.print(); },
   exportPDF(b) { exportPDF(b.dataset.kind); },
+  sysImport() { importSystem(); },
+  sysRefresh() { setSysMsg('Searching\u2026'); discoverSystems(); },
+  sysBrowse() { $('#sysFolder').value = ''; $('#sysFolder').click(); },
+  sysManifest() { if (ui.instructor) { $('#sysManifestFolder').value = ''; $('#sysManifestFolder').click(); } },
   toggleBlank(b) {
     const on = document.body.classList.toggle('hl-blank');
     b.setAttribute('aria-pressed', String(on));
@@ -1716,6 +1837,10 @@ function init() {
   $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
 
+  $('#sysSel').addEventListener('change', () => { $('#sysImport').disabled = !$('#sysSel').value; });
+  $('#sysFolder').addEventListener('change', (e) => addLocalSystems(e.target.files));
+  $('#sysManifestFolder').addEventListener('change', (e) => buildManifest(e.target.files));
+  fillSysSelect(); discoverSystems();
   $('#fileStudent').addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
     readJSONFile(f, (s) => {

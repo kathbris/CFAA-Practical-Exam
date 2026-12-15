@@ -36,6 +36,14 @@
   <div id="status" class="status" aria-live="polite"></div>
 </header>
 <div id="banner" class="banner hidden" role="status"></div>
+<div id="sysbar" class="sysbar no-print">
+  <label for="sysSel">Fire alarm system</label>
+  <select id="sysSel"><option value="">— Searching for system files… —</option></select>
+  <button type="button" class="btn small" id="sysImport" data-act="sysImport" disabled>Import into report</button>
+  <button type="button" class="btn ghost small" data-act="sysRefresh">Refresh list</button>
+  <button type="button" class="btn ghost small" data-act="sysBrowse">Browse folder…</button>
+  <span id="sysMsg" class="small muted" aria-live="polite"></span>
+</div>
 
 <div class="layout">
   <nav id="nav" class="nav no-print" aria-label="Report sections"></nav>
@@ -48,6 +56,8 @@
 
 <input type="file" id="fileStudent" accept=".json,application/json" hidden>
 <input type="file" id="fileInstructor" accept=".json,application/json" hidden>
+<input type="file" id="sysFolder" webkitdirectory directory multiple hidden>
+<input type="file" id="sysManifestFolder" webkitdirectory directory multiple hidden>
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box"><div id="modalBody"></div></div>
