@@ -59,7 +59,6 @@ const SCHEMA = [
       <div class="cols2"><div><b>Equipment / Materials</b><ul class="tight"><li>Notifier fire alarm control unit</li><li>Demonstration boards</li><li>Screwdriver</li><li>Digital multimeter</li><li>SOLO test equipment</li><li>Sound level dB meter</li><li>Pressure differential meter</li></ul></div>
       <div><b>Test Documents</b><ul class="tight"><li>CAN/ULC Appendix C – Fire Alarm System Verification Report</li><li>CAN/ULC-S524 – Standard for Installation of Fire Alarm Systems</li><li>CAN/ULC-S537 – Standard for Verification of Fire Alarm Systems</li><li>System document binder including riser diagram, control panel and device literature</li></ul></div></div>
       <b>Exam Procedure</b><ol class="tight"><li>Review the exam panel and test board to be sure you understand the layout and operation.</li><li>Review the verification report and ask any questions you may have regarding the test equipment.</li><li>Perform a fire alarm system verification inspection.</li><li>Inform the invigilator when you have completed the examination.</li></ol>
-      <p class="small"><b>SAIT Student Code of Conduct:</b> Academic dishonesty is considered an extremely serious academic offence. Reference Procedure AC.3.4.1 – Student Code of Conduct.</p>
       </details>`,
     header: [
       { key: 'first', label: 'First name' },
