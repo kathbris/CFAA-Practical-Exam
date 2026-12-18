@@ -12,7 +12,7 @@
 (function () {
 
 const APP_ID = 'CFAA-S537-Practical';
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 const EXAM_MINUTES = 120;                 // exam timer length
 const INSTRUCTOR_PASSWORD_HASH = '2198a9ee4d8d3d759fee3e0178042e3085816af4b5fcc50c565f43bc0fbee4d3';
 const AUTOSAVE_KEY = 'cfaa_s537_practical_autosave_v1';
@@ -342,6 +342,7 @@ const SCHEMA = [
   },
   {
     id: 's32_6', num: '32.6', title: 'Large Scale Network Systems', type: 'checklist', repeatable: true,
+    none: 'Section does not apply \u2013 this is not a large scale network system.',
     intro: '<p class="small">NOTE: Refer to 5.4 and Section 9.</p>',
     items: [
       I('A', 'Control units or transponders serve the same area for both input circuits and output circuits.'),
@@ -622,6 +623,7 @@ const SCHEMA = [
   },
   {
     id: 's33_4', num: '33.4', title: 'Circuit Fault Tolerance Test Sheet', type: 'table', repeatable: true, addRowLabel: 'Add test line',
+    none: 'Section does not apply \u2013 no circuit fault tolerance testing is required on this system.',
     intro: '<p class="small">NOTE: Refer to 6.4.4, 6.4.5, 6.4.6, 23.4(c). For each type of fault, record response time or indicate N/A.</p>',
     header: [{ key: 'bldg', label: 'Building name' }, { key: 'date', label: 'Date (M/D/Y)' }],
     columns: [
@@ -1498,6 +1500,27 @@ const FR = {
  "no save recorded after the timer started": "aucun enregistrement après le démarrage de la minuterie",
  "Exam timer started.": "Minuterie de l’examen démarrée.",
  "The exam timer is running. A new report cannot be started until the exam has been saved and marked.": "La minuterie de l’examen est en marche. Un nouveau rapport ne peut pas être commencé tant que l’examen n’a pas été enregistré et corrigé.",
+ "Section does not apply – this is not a large scale network system.": "La section ne s’applique pas – il ne s’agit pas d’un réseau de grande envergure.",
+ "Section does not apply – no circuit fault tolerance testing is required on this system.": "La section ne s’applique pas – aucun essai de tolérance aux défauts des circuits n’est exigé sur ce réseau.",
+ "Merge student report…": "Fusionner un rapport d’étudiant…",
+ "Merge student…": "Fusionner un étudiant…",
+ "Merge student report": "Fusionner un rapport d’étudiant",
+ "Merged student reports:": "Rapports d’étudiants fusionnés :",
+ "Opened instructor report": "Rapport de l’instructeur ouvert",
+ "Student report": "Rapport de l’étudiant",
+ "Warning: the candidate in the student report does not match the opened instructor report.": "Attention : le candidat du rapport de l’étudiant ne correspond pas au rapport de l’instructeur ouvert.",
+ "The student file already contains marking. Only its report answers will be used; its marking is ignored.": "Le fichier de l’étudiant contient déjà une correction. Seules ses réponses seront utilisées; sa correction est ignorée.",
+ "The opened instructor report contains: {0} error mark(s)/comment(s), {1} device checklist result(s), {2} instructor detail(s). All of this marking is kept.": "Le rapport de l’instructeur ouvert contient : {0} note(s)/commentaire(s), {1} résultat(s) de la liste de vérification des dispositifs, {2} renseignement(s) de l’instructeur. Toute cette correction est conservée.",
+ "The student’s answers (Candidate Information and sections 28 to 33.5) replace the report content in the opened report. Each mark is re-attached to the same field, item, table line or section in the student’s report.": "Les réponses de l’étudiant (Renseignements sur le candidat et sections 28 à 33.5) remplacent le contenu du rapport ouvert. Chaque note est rattachée au même champ, élément, ligne de tableau ou section dans le rapport de l’étudiant.",
+ "Marks whose location is not in the student report": "Notes dont l’emplacement est absent du rapport de l’étudiant",
+ "Keep them as general marks (still counted on the rubric)": "Les conserver comme notes générales (toujours comptées dans la grille)",
+ "Remove them": "Les supprimer",
+ "Student report answers merged into the opened instructor report.": "Les réponses du rapport de l’étudiant ont été fusionnées dans le rapport de l’instructeur ouvert.",
+ "Error marks/comments re-attached: {0}": "Notes/commentaires rattachés : {0}",
+ "Location not found – kept as general marks: {0}": "Emplacement introuvable – conservées comme notes générales : {0}",
+ "Location not found – removed: {0}": "Emplacement introuvable – supprimées : {0}",
+ "Device checklist results kept: {0}": "Résultats de la liste de vérification conservés : {0}",
+ "Instructor details kept: {0}": "Renseignements de l’instructeur conservés : {0}",
  "Your report has unsaved changes.": "Votre rapport contient des modifications non enregistrées."
 };
 /* French versions of the HTML notes / instructions shown in each section */
@@ -2158,12 +2181,12 @@ function panelHTML() {
   return `<section class="card ip" id="ip-panel"><header class="sec-h"><h2>${esc(T('Instructor Panel'))} <span class="pill inst">${esc(T('Instructor only'))}</span></h2></header>
   <div class="btnrow">
     <button type="button" class="btn" data-act="loadStudent">${esc(T('Load student file\u2026'))}</button>
-    <button type="button" class="btn" data-act="mergeStart">${esc(T('Merge marking file\u2026'))}</button>
+    <button type="button" class="btn" data-act="mergeStart">${esc(T('Merge student report\u2026'))}</button>
     <button type="button" class="btn" data-act="saveMarked">${esc(T('Save marked file'))}</button>
     <button type="button" class="btn ghost" data-act="toggleBlank" aria-pressed="${document.body.classList.contains('hl-blank')}">${esc(T('Highlight unanswered items'))}</button>
   </div>
   ${timerInfoHTML()}
-  ${merges.length ? `<div class="mergelog small"><b>${esc(T('Merged marking files:'))}</b> ${merges.map((x) => esc(x.file) + ' (' + esc(new Date(x.at).toLocaleString(locale())) + ')').join('; ')}</div>` : ''}
+  ${merges.length ? `<div class="mergelog small"><b>${esc(T('Merged student reports:'))}</b> ${merges.map((x) => esc(x.file) + ' (' + esc(new Date(x.at).toLocaleString(locale())) + ')').join('; ')}</div>` : ''}
   <div class="export">
     <div class="export-t">${esc(T('Export to PDF'))}</div>
     <div class="btnrow">
@@ -2391,141 +2414,97 @@ function flash(el) {
 }
 
 /* ==========================================================================
-   MERGE MARKING FILE INTO THE LOADED CANDIDATE REPORT
+   MERGE A STUDENT REPORT INTO THE OPENED INSTRUCTOR REPORT
+   The open (instructor) report keeps all of its marking – error marks,
+   device test checklist, instructor details, rubric overrides and Level 1
+   settings. The student's answers replace the report content, and each
+   mark is re-attached to the same position in the student's report.
    ========================================================================== */
-let pendingMerge = null;
-function mergeOptionsModal(src, fileName) {
-  const sc = coverOf(src);
-  const srcWho = [sc['h.first'], sc['h.last']].filter(Boolean).join(' ') || '\u2014';
-  const srcReg = sc['h.reg'] || '\u2014';
+function mergeStudentModal(stu, fileName) {
+  const sc = coverOf(stu);
+  const stuWho = [sc['h.first'], sc['h.last']].filter(Boolean).join(' ') || '\u2014';
+  const stuReg = sc['h.reg'] || '\u2014';
   const curWho = studentName() || '\u2014';
   const curReg = studentReg() || '\u2014';
-  const mismatch = (studentReg() && sc['h.reg'] && studentReg().trim().toLowerCase() !== String(sc['h.reg']).trim().toLowerCase()) ||
-    (studentLast() && sc['h.last'] && studentLast().trim().toLowerCase() !== String(sc['h.last']).trim().toLowerCase());
-  const m = src.marking;
+  const norm = (v) => String(v || '').trim().toLowerCase();
+  const mismatch = (studentReg() && sc['h.reg'] && norm(studentReg()) !== norm(sc['h.reg'])) ||
+    (studentLast() && sc['h.last'] && norm(studentLast()) !== norm(sc['h.last']));
+  const m = state.marking;
   const nCl = Object.keys(m.checklist).filter((k) => m.checklist[k] && (m.checklist[k].res || m.checklist[k].comment)).length;
   const nSet = Object.keys(m.settings).filter((k) => hasVal(m.settings[k])).length;
-  openModal(`<h3 id="modalTitle">${esc(T('Merge marking file'))}</h3>
+  const stuMarked = hasMarking(stu.marking);
+  openModal(`<h3 id="modalTitle">${esc(T('Merge student report'))}</h3>
     <p class="target">${esc(fileName)}</p>
     <table class="cand"><tbody>
-      <tr><th></th><th>${esc(T('Loaded candidate report'))}</th><th>${esc(T('Marking file'))}</th></tr>
-      <tr><th>${esc(T('Candidate'))}</th><td>${esc(curWho)}</td><td>${esc(srcWho)}</td></tr>
-      <tr><th>${esc(T('CFAA number'))}</th><td>${esc(curReg)}</td><td>${esc(srcReg)}</td></tr>
+      <tr><th></th><th>${esc(T('Opened instructor report'))}</th><th>${esc(T('Student report'))}</th></tr>
+      <tr><th>${esc(T('Candidate'))}</th><td>${esc(curWho)}</td><td>${esc(stuWho)}</td></tr>
+      <tr><th>${esc(T('CFAA number'))}</th><td>${esc(curReg)}</td><td>${esc(stuReg)}</td></tr>
     </tbody></table>
-    ${mismatch ? `<p class="err">${esc(T('Warning: the candidate in the marking file does not match the loaded report.'))}</p>` : ''}
-    <p class="small">${esc(T('The marking file contains: {0} error mark(s)/comment(s), {1} device checklist result(s), {2} instructor detail(s).', m.marks.length, nCl, nSet))}</p>
+    ${mismatch ? `<p class="err">${esc(T('Warning: the candidate in the student report does not match the opened instructor report.'))}</p>` : ''}
+    ${stuMarked ? `<p class="err">${esc(T('The student file already contains marking. Only its report answers will be used; its marking is ignored.'))}</p>` : ''}
+    <p class="small">${esc(T('The opened instructor report contains: {0} error mark(s)/comment(s), {1} device checklist result(s), {2} instructor detail(s). All of this marking is kept.', m.marks.length, nCl, nSet))}</p>
+    <p class="small">${esc(T('The student\u2019s answers (Candidate Information and sections 28 to 33.5) replace the report content in the opened report. Each mark is re-attached to the same field, item, table line or section in the student\u2019s report.'))}</p>
     <form id="mergeForm">
-      <fieldset><legend>${esc(T('Include'))}</legend>
-        <label class="chk"><input type="checkbox" id="mgMarks" checked> ${esc(T('Error marks and comments on the report'))}</label>
-        <label class="chk"><input type="checkbox" id="mgCl" checked> ${esc(T('Device test checklist (testing methodology)'))}</label>
-        <label class="chk"><input type="checkbox" id="mgSet" checked> ${esc(T('Instructor details, rubric overrides and Level 1 settings'))}</label>
-      </fieldset>
-      <fieldset><legend>${esc(T('Existing marking in the loaded report'))}</legend>
-        <label class="chk"><input type="radio" name="mgMode" value="combine" checked> ${esc(T('Combine \u2013 keep existing marking and add the marking file'))}</label>
-        <label class="chk"><input type="radio" name="mgMode" value="replace"> ${esc(T('Replace \u2013 discard existing marking for the selected parts'))}</label>
-      </fieldset>
-      <fieldset><legend>${esc(T('When both have a different value'))}</legend>
-        <label class="chk"><input type="radio" name="mgConf" value="keep" checked> ${esc(T('Keep the loaded report\u2019s value'))}</label>
-        <label class="chk"><input type="radio" name="mgConf" value="take"> ${esc(T('Use the marking file\u2019s value'))}</label>
+      <fieldset><legend>${esc(T('Marks whose location is not in the student report'))}</legend>
+        <label class="chk"><input type="radio" name="mgLost" value="general" checked> ${esc(T('Keep them as general marks (still counted on the rubric)'))}</label>
+        <label class="chk"><input type="radio" name="mgLost" value="drop"> ${esc(T('Remove them'))}</label>
       </fieldset>
       <div class="btnrow end"><button type="button" class="btn ghost" data-act="closeModal">${esc(T('Cancel'))}</button><button type="submit" class="btn">${esc(T('Merge'))}</button></div>
     </form>`, () => {
     $('#mergeForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const opts = {
-        marks: $('#mgMarks').checked, cl: $('#mgCl').checked, set: $('#mgSet').checked,
-        mode: $('input[name="mgMode"]:checked').value, conf: $('input[name="mgConf"]:checked').value
-      };
-      if (!opts.marks && !opts.cl && !opts.set) return;
-      const res = doMerge(src, opts, fileName);
+      const res = doStudentMerge(stu, { lost: $('input[name="mgLost"]:checked').value }, fileName);
       closeModal();
       showMergeResult(res);
     });
   });
 }
-function mapTarget(src, m) {
-  // Returns { s, i, k } in the loaded report, or null when the location cannot be found
+function mapMarkToStudent(stu, m) {
+  // Returns { s, i, k } in the student report, or null when the location cannot be found
   if (m.s === '_general') return { s: '_general', i: '', k: '' };
-  const sArr = src.sections[m.s] || [], tArr = state.sections[m.s] || [];
-  let tInst = tArr.find((x) => x.uid === m.i);
-  if (!tInst) { const idx = sArr.findIndex((x) => x.uid === m.i); tInst = idx > -1 ? tArr[idx] : null; }
-  if (!tInst) return null;
+  const cArr = state.sections[m.s] || [], sArr = stu.sections[m.s] || [];
+  const idx = cArr.findIndex((x) => x.uid === m.i);
+  let sInst = sArr.find((x) => x.uid === m.i);           // same file lineage – uids match
+  let cInst = idx > -1 ? cArr[idx] : null;
+  if (!sInst) sInst = idx > -1 ? sArr[idx] : null;        // otherwise match by position
+  if (!sInst) return null;
   if (m.k.indexOf('row:') === 0) {
     const rid = m.k.slice(4);
-    if ((tInst.rows || []).some((r) => r.uid === rid)) return { s: m.s, i: tInst.uid, k: m.k };
-    const sInst = sArr.find((x) => x.uid === m.i) || sArr[tArr.indexOf(tInst)];
-    const ri = sInst ? (sInst.rows || []).findIndex((r) => r.uid === rid) : -1;
-    const tRow = ri > -1 ? (tInst.rows || [])[ri] : null;
-    return tRow ? { s: m.s, i: tInst.uid, k: 'row:' + tRow.uid } : null;
+    if ((sInst.rows || []).some((r) => r.uid === rid)) return { s: m.s, i: sInst.uid, k: m.k };
+    const ri = cInst ? (cInst.rows || []).findIndex((r) => r.uid === rid) : -1;
+    const sRow = ri > -1 ? (sInst.rows || [])[ri] : null;
+    return sRow ? { s: m.s, i: sInst.uid, k: 'row:' + sRow.uid } : null;
   }
-  return { s: m.s, i: tInst.uid, k: m.k };
+  return { s: m.s, i: sInst.uid, k: m.k };
 }
-function doMerge(src, o, fileName) {
-  const tm = state.marking, sm = src.marking;
-  const res = { added: 0, dup: 0, remapped: 0, unplaced: 0, cl: 0, clConf: 0, set: 0, setConf: 0 };
-  if (o.marks) {
-    if (o.mode === 'replace') tm.marks = [];
-    const sig = (m) => [m.s, m.i, m.k, m.cat, (m.comment || '').trim().toLowerCase()].join('|');
-    const have = new Set(tm.marks.map(sig));
-    const ids = new Set(tm.marks.map((m) => m.id));
-    sm.marks.forEach((m) => {
-      let tgt = mapTarget(src, m);
-      const nm = Object.assign({}, m);
-      if (!tgt) {
-        nm.label = targetLabel(src, m.s, m.i, m.k) || m.label || '';
-        nm.unplaced = true; tgt = { s: '_general', i: '', k: '' }; res.unplaced++;
-      } else if (tgt.i !== m.i || tgt.k !== m.k) res.remapped++;
+function doStudentMerge(stu, o, fileName) {
+  const tm = state.marking;
+  const res = { kept: 0, remapped: 0, unplaced: 0, dropped: 0, cl: 0, set: 0 };
+  const newMarks = [];
+  tm.marks.forEach((m) => {
+    const tgt = mapMarkToStudent(stu, m);
+    const nm = Object.assign({}, m);
+    if (!tgt) {
+      if (o.lost === 'drop') { res.dropped++; return; }
+      nm.label = markLabel(m) || m.label || '';
+      nm.unplaced = true; Object.assign(nm, { s: '_general', i: '', k: '' }); res.unplaced++;
+    } else {
+      if (tgt.i !== m.i || tgt.k !== m.k) res.remapped++; else res.kept++;
       Object.assign(nm, tgt);
-      if (have.has(sig(nm)) || ids.has(nm.id)) { res.dup++; return; }
-      nm.merged = fileName;
-      tm.marks.push(nm); have.add(sig(nm)); ids.add(nm.id); res.added++;
-    });
-  }
-  if (o.cl) {
-    if (o.mode === 'replace') tm.checklist = {};
-    Object.keys(sm.checklist).forEach((k) => {
-      const s = sm.checklist[k] || {}; if (!s.res && !s.comment) return;
-      const t = tm.checklist[k] || (tm.checklist[k] = {});
-      let changed = false;
-      if (s.res) {
-        if (!t.res) { t.res = s.res; changed = true; }
-        else if (t.res !== s.res) { res.clConf++; if (o.conf === 'take') { t.res = s.res; changed = true; } }
-      }
-      if (s.comment) {
-        const tc = (t.comment || '').trim(), sc = s.comment.trim();
-        if (!tc) { t.comment = sc; changed = true; }
-        else if (tc !== sc && tc.indexOf(sc) < 0) { t.comment = o.conf === 'take' ? sc + ' | ' + tc : tc + ' | ' + sc; changed = true; }
-      }
-      if (changed) res.cl++;
-    });
-  }
-  if (o.set) {
-    const d = newMarking();
-    if (o.mode === 'replace') { tm.settings = Object.assign({}, d.settings); tm.flags = Object.assign({}, d.flags); tm.overrides = JSON.parse(JSON.stringify(d.overrides)); }
-    Object.keys(sm.settings).forEach((k) => {
-      const sv = sm.settings[k]; if (!hasVal(sv)) return;
-      if (k === 'notes' || k === 'invigComments') {
-        const tv = (tm.settings[k] || '').trim();
-        if (!tv) { tm.settings[k] = sv; res.set++; } else if (tv.indexOf(String(sv).trim()) < 0) { tm.settings[k] = tv + '\n' + sv; res.set++; }
-        return;
-      }
-      if (!hasVal(tm.settings[k])) { tm.settings[k] = sv; res.set++; }
-      else if (tm.settings[k] !== sv) { res.setConf++; if (o.conf === 'take') { tm.settings[k] = sv; res.set++; } }
-    });
-    Object.keys(sm.flags).forEach((k) => {
-      const sv = sm.flags[k]; if (sv === 'auto') return;
-      if (tm.flags[k] === 'auto') { tm.flags[k] = sv; res.set++; }
-      else if (tm.flags[k] !== sv) { res.setConf++; if (o.conf === 'take') { tm.flags[k] = sv; res.set++; } }
-    });
-    ['test', 'report'].forEach((k) => {
-      const sv = sm.overrides[k]; if (!sv || sv.level === 'auto') return;
-      const tv = tm.overrides[k];
-      if (tv.level === 'auto') { tm.overrides[k] = Object.assign({}, sv); res.set++; }
-      else if (tv.level !== sv.level) { res.setConf++; if (o.conf === 'take') { tm.overrides[k] = Object.assign({}, sv); res.set++; } }
-    });
-  }
+    }
+    newMarks.push(nm);
+  });
+  res.cl = Object.keys(tm.checklist).filter((k) => tm.checklist[k] && (tm.checklist[k].res || tm.checklist[k].comment)).length;
+  res.set = Object.keys(tm.settings).filter((k) => hasVal(tm.settings[k])).length;
+  tm.marks = newMarks;
+  // Student answers replace the report content; instructor marking stays.
+  state.sections = stu.sections;
+  if (stu.system) state.system = stu.system; else delete state.system;
+  if (stu.timer) state.timer = stu.timer; else delete state.timer;
+  if (stu.savedAt) state.savedAt = stu.savedAt;
   tm.started = true;
-  tm.merges = (tm.merges || []).concat([{ file: fileName, at: new Date().toISOString() }]);
+  tm.merges = (tm.merges || []).concat([{ file: fileName, at: new Date().toISOString(), type: 'student' }]);
+  ui.loadedByInstructor = true;                         // never overwrite the browser's student autosave
   markDirty();
   renderAll();
   return res;
@@ -2533,13 +2512,12 @@ function doMerge(src, o, fileName) {
 function showMergeResult(r) {
   const li = (s) => '<li>' + esc(s) + '</li>';
   openModal(`<h3 id="modalTitle">${esc(T('Merge complete'))}</h3><ul>
-    ${li(T('Error marks/comments added: {0}', r.added))}
-    ${r.dup ? li(T('Skipped (already in the report): {0}', r.dup)) : ''}
-    ${r.remapped ? li(T('Matched to the same position in this report: {0}', r.remapped)) : ''}
-    ${r.unplaced ? li(T('Location not found \u2013 added to Comments / general marks: {0}', r.unplaced)) : ''}
-    ${li(T('Device checklist results merged: {0}', r.cl))}
-    ${li(T('Instructor details and rubric settings merged: {0}', r.set))}
-    ${r.clConf + r.setConf ? li(T('Values that differed: {0}', r.clConf + r.setConf)) : ''}
+    ${li(T('Student report answers merged into the opened instructor report.'))}
+    ${li(T('Error marks/comments re-attached: {0}', r.kept + r.remapped))}
+    ${r.unplaced ? li(T('Location not found \u2013 kept as general marks: {0}', r.unplaced)) : ''}
+    ${r.dropped ? li(T('Location not found \u2013 removed: {0}', r.dropped)) : ''}
+    ${li(T('Device checklist results kept: {0}', r.cl))}
+    ${li(T('Instructor details kept: {0}', r.set))}
   </ul><p class="small">${esc(T('Review the rubric, then use Save marked file to keep the merged result.'))}</p>
   <div class="btnrow end"><button type="button" class="btn" data-act="closeModal">${esc(T('OK'))}</button></div>`);
 }
@@ -2992,13 +2970,7 @@ function init() {
   });
   $('#fileMerge').addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f || !ui.instructor) return;
-    readJSONFile(f, (s) => {
-      if (!hasMarking(s.marking) && !Object.keys(s.marking.settings).some((k) => hasVal(s.marking.settings[k]))) {
-        alert(T('This file does not contain any marking to merge.')); return;
-      }
-      pendingMerge = s;
-      mergeOptionsModal(s, f.name);
-    });
+    readJSONFile(f, (s) => mergeStudentModal(s, f.name));
   });
   window.addEventListener('beforeunload', (e) => {
     // Browsers show their own standard "Leave site?" message; custom text is not allowed.
